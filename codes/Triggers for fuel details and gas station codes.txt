@@ -1,0 +1,27 @@
+Code:
+
+trigger beforeDelete on Fuel_details__c  (before Delete) {
+
+    if(trigger.isbefore && trigger.isDelete){
+
+        FuelRecordHandler.beforeDeleteInfo(trigger.old);             
+
+    }
+
+}
+
+
+Code : 
+
+
+trigger beforeInsert on Gas_Station__c (before insert ) {
+
+    if(trigger.isbefore && trigger.isinsert){ 
+
+            FuelRecordHandler.beforeDeleteGas(trigger.new);
+
+    }
+
+    
+
+}
